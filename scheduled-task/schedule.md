@@ -23,18 +23,7 @@ The daily job search runs as a **Claude scheduled task**: every morning a fresh 
 
 ## Personalisation
 
-The published prompt uses placeholders. To reuse it, replace them:
-
-| Placeholder | What to put |
-|---|---|
-| `{CANDIDAT}` | Your name |
-| `{VILLE}` | Target city |
-| `{SALAIRE_MIN}` | Minimum fixed salary, used in the score |
-| `{GMAIL_DEDIE}` | The Gmail address that receives your job alerts |
-| `{SPREADSHEET_ID}` | ID of your copy of the tracking sheet (see [`../dashboard/`](../dashboard/)) |
-| `{EXPERIENCE_PRINCIPALE}`, `{EXPERIENCES_PRECEDENTES}`, `{FORMATION}`, `{CERTIFICATIONS_LANGUES}`, `{PRATIQUE_IA}` | Your profile, in a few factual lines: it is what the score and the "why it fits" line are based on |
-
-Then rewrite section 1 (profile) and section 2 (job titles) for your own search: they drive both the search queries and the score.
+Everything that depends on the candidate is a variable in [`prompt.md`](prompt.md): profile, job titles, exclusions, contract, location, salary, bonus sectors, niche job boards, mailbox and sheet. Fill them in with [`config-template.md`](config-template.md); [`config-example-chief-of-staff.md`](config-example-chief-of-staff.md) shows the search the task was built for. The rest of the prompt (collection, verification, scoring, sheet updates, email format) works as is for any role.
 
 ## Design notes
 

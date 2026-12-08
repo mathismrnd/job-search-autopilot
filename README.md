@@ -1,6 +1,6 @@
 # Job Search Autopilot: a daily job feed and an application kit, run by Claude
 
-![Status](https://img.shields.io/badge/status-in%20daily%20use-brightgreen) ![Stack](https://img.shields.io/badge/stack-Claude%20%7C%20Gmail%20%7C%20Google%20Sheets-blue) ![Runs](https://img.shields.io/badge/runs-every%20morning%2C%208%3A45-blueviolet) ![Cost](https://img.shields.io/badge/extra%20cost-%E2%82%AC0-success) ![Demo data](https://img.shields.io/badge/tracking%20data-fictional-lightgrey)
+![Status](https://img.shields.io/badge/status-in%20daily%20use-brightgreen) ![Stack](https://img.shields.io/badge/stack-Claude%20%7C%20Gmail%20%7C%20Google%20Sheets-blue) ![Runs](https://img.shields.io/badge/runs-every%20morning%2C%208%3A45-blueviolet) ![Cost](https://img.shields.io/badge/extra%20cost-%E2%82%AC0-success) ![Reusable](https://img.shields.io/badge/reusable-any%20job%20title-orange) ![Demo data](https://img.shields.io/badge/tracking%20data-fictional-lightgrey)
 
 ## At a glance
 
@@ -11,6 +11,7 @@
 | **Outcome** | About 90 offers surfaced, scored and checked in the first 4 weeks; 14 later detected as closed and flagged automatically. Each morning: a 2-minute email to read instead of an hour of searching. |
 | **My role** | Solo: process design, prompt and skill writing, sheet design, iteration on real runs. |
 | **Build time** | First run in an afternoon, then refined over several weeks of daily use. |
+| **Reuse** | Built for my Chief of Staff search, now fully configurable: anyone can run it for their own job titles, city and profile (see [Use it for your own job search](#use-it-for-your-own-job-search)). |
 
 ## How it works
 
@@ -30,19 +31,19 @@ flowchart LR
 
 | Folder | Content |
 |---|---|
-| [`scheduled-task/`](scheduled-task/) | The full prompt of the daily task ([`prompt.md`](scheduled-task/prompt.md), in French) and its configuration and design notes ([`schedule.md`](scheduled-task/schedule.md)) |
+| [`scheduled-task/`](scheduled-task/) | The full prompt of the daily task ([`prompt.md`](scheduled-task/prompt.md), in French), the [configuration template](scheduled-task/config-template.md) with a [filled-in example](scheduled-task/config-example-chief-of-staff.md), and the setup and design notes ([`schedule.md`](scheduled-task/schedule.md)) |
 | [`sample-output/`](sample-output/) | An example of the morning email |
 | [`dashboard/`](dashboard/) | The Google Sheets tracking template: tab structure, statuses, KPI formulas and demo CSVs |
-| [`skill/candidature-finance-fr/`](skill/candidature-finance-fr/) | The Claude skill that builds an application pack (in French, for the French market) |
+| [`skill/job-application-pack/`](skill/job-application-pack/) | The Claude skill that builds an application pack (in French, for the French market, any role), with an example sector file for finance |
 
 ## Part 1: the daily job feed
 
 **Key features:**
 
 - **Two sources, one list**: job alerts arriving by email are read first (they cover the boards that block automated reading), then at least 12 targeted web searches cover the rest: Welcome to the Jungle, Indeed, Apec, Station F, VC job boards, and ATS pages (Lever, Greenhouse, Ashby, Teamtailor).
-- **A broad title net**: Chief of Staff, Founder's Associate, CEO Office, *bras droit*, *chargé de mission auprès du DG*, strategic projects, BizOps… with explicit exclusions (law-firm or consulting associates, internships, staffing firms).
+- **A broad, configurable title net**: you list the titles and their synonyms, plus explicit exclusions. In my case: Chief of Staff, Founder's Associate, CEO Office, *bras droit*, *chargé de mission auprès du DG*, strategic projects, BizOps…, excluding law-firm or consulting associates, internships and staffing firms.
 - **"Is it still open?" checked twice**: the offer page and the company's list of open roles. When a page can't be read, the email says so rather than guessing.
-- **A score out of 10** on six weighted criteria: scope, fit with my experience, salary, location and contract, AI or target sector, feasibility.
+- **A score out of 10** on six weighted criteria: fit with the target titles, fit with the profile, salary, location and contract, bonus sectors, feasibility.
 - **Self-maintaining history**: every offer is logged in the sheet, never sent twice, and re-checked for 30 days; offers that close are marked and listed at the bottom of the next email.
 - **Strict output format**: five lines per offer (link, availability, why it fits, watch-out), readable in ten seconds on a phone. See the [example](sample-output/daily-email-example.txt).
 
@@ -55,14 +56,26 @@ flowchart LR
 
 ## Part 2: the application pack (Claude skill)
 
-When an offer is worth it, I share the link with Claude and the skill [`candidature-finance-fr`](skill/candidature-finance-fr/SKILL.md) produces four deliverables in a dated folder:
+When an offer is worth it, I share the link with Claude and the skill [`job-application-pack`](skill/job-application-pack/SKILL.md) produces four deliverables in a dated folder:
 
 1. **A tailored one-page CV**: same facts, reordered and reworded around the offer's missions, with its keywords integrated naturally so the CV gets through applicant tracking systems (ATS) without keyword stuffing.
 2. **A cover letter in French** (or a cover paragraph): focused on what the CV doesn't say: why this company, why now, how I see the role.
 3. **A cover email**, 5 to 7 lines, ready to paste.
 4. **Interview prep** of 3 to 5 pages: company and role analysis, the questions likely to come up for my profile, STAR answers built on my real experience, and questions to ask.
 
-The skill's [reference files](skill/candidature-finance-fr/references/) encode what I validated over many applications: the CV structure and wording rules, French letter conventions, the email template, the interview-prep outline, and French finance vocabulary (ACPR, AMF, LCB-FT, FCT…). Its golden rules: never invent a fact or a number, no keyword stuffing, no sentence copied from the CV into the letter.
+The skill's [reference files](skill/job-application-pack/references/) encode what I validated over many applications: the CV structure and wording rules, French letter conventions, the email template and the interview-prep outline. Sector vocabulary lives in a separate [sector file](skill/job-application-pack/references/secteurs/): finance is provided as an example, and the folder explains how to write one for any other field. Its golden rules: never invent a fact or a number, no keyword stuffing, no sentence copied from the CV into the letter.
+
+## Use it for your own job search
+
+You need a Claude plan with scheduled tasks and the Gmail and Google Sheets connectors.
+
+1. **Tracking sheet**: build your copy of the Google Sheet from [`dashboard/`](dashboard/) (4 tabs, demo CSVs and formulas provided).
+2. **Job alerts**: create alerts for your titles on the boards you use, and send them to a dedicated Gmail address.
+3. **Configuration**: fill in [`config-template.md`](scheduled-task/config-template.md) (profile, titles, exclusions, city, salary, sectors), then ask Claude to merge it into [`prompt.md`](scheduled-task/prompt.md).
+4. **Scheduled task**: create a Claude scheduled task with that prompt, every morning, with Gmail, Google Sheets and web search connected (settings in [`schedule.md`](scheduled-task/schedule.md)). Run it once by hand and check the email and the sheet.
+5. **Application pack** (optional): add the [`job-application-pack`](skill/job-application-pack/) folder to your Claude skills, put your reference CV and a short bio in your career folder, and add a sector file if yours isn't finance.
+
+The prompt and the skill are in French and built for the French job market (boards, letter conventions). For another country, ask Claude to translate them and swap the job-board list in section 4.B of the prompt.
 
 ## Results
 

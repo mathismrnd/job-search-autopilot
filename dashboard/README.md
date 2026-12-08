@@ -13,6 +13,9 @@ The CSV files in this folder rebuild the sheet with demo data:
 
 ## Setup
 
+> Two columns of `Suivi candidatures` and one KPI reflect my own search: `Critère IA` (does the role have an AI component?), `Cible CoS` (is it a Chief of Staff type role?) and the "Chief of Staff / Founder's Associate roles" count. Rename them to the two yes/no criteria that matter for your search; the formulas keep working.
+
+
 1. Create a Google Sheet with the four tabs above, in that order.
 2. In *File › Settings*, set the locale to **France** (formulas use `;` as separator).
 3. Import each CSV into its tab (*File › Import › Replace current sheet*).
